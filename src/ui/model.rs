@@ -152,7 +152,10 @@ impl Model {
         if self.screen != Screen::List {
             return false;
         }
-        let new = (self.scroll - dy).clamp(0, self.max_scroll(layout));
+        let max = self.max_scroll(layout);
+        // (a stale scroll from a taller list, keyboard just closed: start from the real end)
+        let from = self.scroll.min(max);
+        let new = (from - dy).clamp(0, max);
         let changed = new != self.scroll;
         self.scroll = new;
         changed
@@ -253,6 +256,34 @@ mod tests {
         m.drag(100000, &l);
         assert_eq!(m.scroll, 0);
         assert_eq!(m.screen, Screen::List);
+    }
+
+    #[test]
+    fn upward_drag_works_after_keyboard_closes() {
+        let m_ = Metrics { margin: 50, gap: 24, select_h: 88, field_h: 112, line_body: 52, line_mono: 52, touch_min: 90 };
+        let with_kb = layout(732, 814, &m_, true);
+        let without = lay();
+        let mut m = model();
+        m.tap(HIT_FIELD, &without);
+        m.drag(-1_000_000, &with_kb);
+        assert_eq!(m.scroll, m.max_scroll(&with_kb));
+        assert!(m.max_scroll(&with_kb) > m.max_scroll(&without));
+        m.tap(HIT_ROW_BASE, &without); // closes the keyboard
+        assert!(!m.keyboard);
+        assert!(m.drag(30, &without), "upward drag must move the content");
+        assert_eq!(m.scroll, m.max_scroll(&without) - 30);
+    }
+
+    #[test]
+    fn clear_empties_query() {
+        let l = lay();
+        let mut m = model();
+        m.tap(HIT_FIELD, &l);
+        type_str(&mut m, "planck");
+        assert!(m.tap(HIT_CLEAR, &l));
+        assert_eq!(m.query, "");
+        assert_eq!(m.results.len(), crate::data::ENTRIES.len());
+        assert!(!m.tap(HIT_CLEAR, &l));
     }
 
     #[test]
