@@ -196,6 +196,9 @@ mod tests {
         assert_eq!(m.query, "planck");
         let planck = crate::data::ENTRIES.iter().position(|e| e.id == "planck");
         assert!(planck.is_some_and(|p| m.results.contains(&p)));
+        assert!(m.results.len() < crate::data::ENTRIES.len());
+        let c = crate::data::ENTRIES.iter().position(|e| e.id == "speed_of_light").unwrap();
+        assert!(!m.results.contains(&c));
         m.tap(hit_for_key(Key::Backspace), &l);
         assert_eq!(m.query, "planc");
         m.tap(hit_for_key(Key::Done), &l);

@@ -80,17 +80,24 @@ pub fn layout(w: i32, h: i32, m: &Metrics, keyboard: bool) -> Layout {
     let list_y = field.y + field.h + m.gap;
 
     if !keyboard {
-        let list_h = (h - m.margin - list_y).max(row_h);
+        let list_h = (h - m.margin - list_y).max(0);
         let list = Rect { x: m.margin, y: list_y, w: inner_w, h: list_h };
         return Layout { topic, field, list, keyboard: None, keys: Vec::new(), row_h };
     }
 
     let kg = m.gap / 2;
     let kw = (inner_w - 9 * kg) / 10;
-    let kh = 60.max(m.touch_min.min(kw));
+    let kh_max = 60.max(m.touch_min.min(kw));
+    // Shrink keys toward the 60 px floor until the list keeps one row; if
+    // still short, the list shrinks (rows are clipped) rather than overlap.
+    let list_h_for = |kh: i32| h - m.margin - (4 * kh + 3 * kg) - 2 * m.gap - list_y;
+    let mut kh = kh_max;
+    while kh > 60 && list_h_for(kh) < row_h {
+        kh -= 1;
+    }
     let kb_h = 4 * kh + 3 * kg;
     let kb = Rect { x: m.margin, y: h - m.margin - kb_h, w: inner_w, h: kb_h };
-    let list_h = (kb.y - 2 * m.gap - list_y).max(row_h);
+    let list_h = list_h_for(kh).max(0);
     let list = Rect { x: m.margin, y: list_y, w: inner_w, h: list_h };
 
     let mut keys = Vec::new();
@@ -134,26 +141,54 @@ mod tests {
 
     #[test]
     fn layout_fits_at_min_and_max() {
-        for (w, h) in [(732, 814), (1274, 1650)] {
-            for kb in [false, true] {
-                let l = layout(w, h, &metrics(), kb);
-                let mut rects = vec![l.topic, l.field, l.list];
-                rects.extend(l.keys.iter().map(|(_, r)| *r));
-                if let Some(k) = l.keyboard {
-                    assert!(inside(&k, w, h));
-                }
-                assert_eq!(l.keyboard.is_some(), kb);
-                assert_eq!(l.keys.is_empty(), !kb);
-                for r in &rects {
-                    assert!(inside(r, w, h), "{r:?} at {w}x{h}");
-                }
-                for i in 0..rects.len() {
-                    for j in i + 1..rects.len() {
-                        assert!(!overlap(&rects[i], &rects[j]), "{:?} {:?}", rects[i], rects[j]);
+        let mut cases = Vec::new();
+        for lb in [40, 52, 60, 70] {
+            for lm in [40, 52, 60, 70] {
+                for sh in [88, 110] {
+                    for fh in [112, 130] {
+                        let m = Metrics { select_h: sh, field_h: fh, line_body: lb, line_mono: lm, ..metrics() };
+                        cases.push((m, lb == 52 && lm == 52 && sh == 88 && fh == 112));
                     }
                 }
-                assert!(l.list.h >= l.row_h);
-                assert!(l.keys.iter().all(|(_, r)| r.h >= 60));
+            }
+        }
+        for (m, default) in cases {
+            for (w, h) in [(732, 814), (1274, 1650)] {
+                for kb in [false, true] {
+                    let l = layout(w, h, &m, kb);
+                    let mut rects = vec![l.topic, l.field, l.list];
+                    rects.extend(l.keys.iter().map(|(_, r)| *r));
+                    assert_eq!(l.keyboard.is_some(), kb);
+                    assert_eq!(l.keys.is_empty(), !kb);
+                    let ctx = format!("{m:?} {w}x{h} kb={kb}");
+                    for r in &rects {
+                        assert!(r.x >= 0 && r.y >= 0 && r.x + r.w <= w && r.y + r.h <= h && r.w >= 0 && r.h >= 0, "{r:?} {ctx}");
+                    }
+                    if let Some(k) = l.keyboard {
+                        assert!(inside(&k, w, h), "{ctx}");
+                        assert!(l.keys.iter().all(|(_, r)| r.x >= k.x && r.y >= k.y && r.x + r.w <= k.x + k.w && r.y + r.h <= k.y + k.h), "{ctx}");
+                        assert!(k.y - (l.list.y + l.list.h) >= 2 * m.gap, "{ctx}");
+                        rects.push(k);
+                    }
+                    let n_flat = if kb { rects.len() - 1 } else { rects.len() };
+                    for i in 0..n_flat {
+                        for j in i + 1..rects.len() {
+                            // the keyboard rect contains the keys by design
+                            if j == n_flat && i >= 3 {
+                                continue;
+                            }
+                            let (a, b) = (&rects[i], &rects[j]);
+                            if a.w == 0 || a.h == 0 || b.w == 0 || b.h == 0 {
+                                continue;
+                            }
+                            assert!(!overlap(a, b), "{a:?} {b:?} {ctx}");
+                        }
+                    }
+                    assert!(l.keys.iter().all(|(_, r)| r.h >= 60), "{ctx}");
+                    if default {
+                        assert!(l.list.h >= l.row_h, "{ctx}");
+                    }
+                }
             }
         }
     }
