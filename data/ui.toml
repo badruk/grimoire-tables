@@ -23,8 +23,8 @@ en = "Uncertainty"
 it = "Incertezza"
 
 [exact]
-en = "exact"
-it = "esatta"
+en = "exact value"
+it = "valore esatto"
 
 [unit]
 en = "Unit"
@@ -37,3 +37,7 @@ it = "Nessun risultato"
 [disclaimer]
 en = "Values for reference only, with no warranty of correctness; the author accepts no liability for their use. Source: CODATA 2022 (NIST)."
 it = "Valori a scopo indicativo, senza garanzia di correttezza; l'autore non è responsabile dell'uso che se ne fa. Fonte: CODATA 2022 (NIST)."
+
+[space]
+en = "space"
+it = "spazio"

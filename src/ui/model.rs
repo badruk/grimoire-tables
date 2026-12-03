@@ -7,6 +7,10 @@ use crate::search::{search, QUERY_MAX};
 use crate::settings::Settings;
 use crate::state_io::{decode_state, encode_state};
 
+/// Rows of room below the last result for the disclaimer, so a long list
+/// can be scrolled far enough to show it.
+pub const FOOTER_ROWS: i32 = 2;
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Screen {
     List,
@@ -137,12 +141,18 @@ impl Model {
         }
     }
 
+    /// The farthest the list scrolls: its rows and the footer's room past the list's height.
+    pub fn max_scroll(&self, layout: &Layout) -> i32 {
+        let n = self.results.len() as i32;
+        let content = if n == 0 { 0 } else { (n + FOOTER_ROWS) * layout.row_h };
+        (content - layout.list.h).max(0)
+    }
+
     pub fn drag(&mut self, dy: i32, layout: &Layout) -> bool {
         if self.screen != Screen::List {
             return false;
         }
-        let max = (self.results.len() as i32 * layout.row_h - layout.list.h).max(0);
-        let new = (self.scroll - dy).clamp(0, max);
+        let new = (self.scroll - dy).clamp(0, self.max_scroll(layout));
         let changed = new != self.scroll;
         self.scroll = new;
         changed
@@ -235,7 +245,8 @@ mod tests {
     fn drag_clamps_and_does_not_open_detail() {
         let l = lay();
         let mut m = model();
-        let max = (m.results.len() as i32 * l.row_h - l.list.h).max(0);
+        // room for the disclaimer below the last row
+        let max = ((m.results.len() as i32 + FOOTER_ROWS) * l.row_h - l.list.h).max(0);
         assert!(max > 0);
         m.drag(-100000, &l);
         assert_eq!(m.scroll, max);

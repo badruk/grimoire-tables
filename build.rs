@@ -9,9 +9,9 @@ use std::{env, fs, path::Path};
 const ALLOWED: &str = "ħαβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ\
 ⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ₀₁₂₃₄₅₆₇₈₉°Å·±×≈≤≥≠√∞→−…àèéìòùÀÈÉÌÒÙ";
 const MAX_BYTES: usize = 1024;
-const UI_KEYS: [&str; 10] = [
+const UI_KEYS: [&str; 11] = [
     "all", "topic", "search_hint", "back", "value", "uncertainty", "exact", "unit", "no_results",
-    "disclaimer",
+    "disclaimer", "space",
 ];
 
 #[derive(Deserialize)]
@@ -183,7 +183,7 @@ fn main() {
     out.push_str("];\n\n");
 
     // UI strings: indexed [key][lang] in UI_KEYS order.
-    out.push_str("pub(crate) static UI: [[&str; 2]; 10] = [\n");
+    writeln!(out, "pub(crate) static UI: [[&str; 2]; {}] = [", UI_KEYS.len()).unwrap();
     for k in UI_KEYS {
         let row = ui.get(k).unwrap_or_else(|| panic!("ui.toml: missing key {k}"));
         let it = row.it.clone().filter(|s| !s.is_empty()).unwrap_or_else(|| row.en.clone());

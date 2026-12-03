@@ -1,5 +1,6 @@
 //! Widget UI: pure state (`model`) and geometry (`layout`), no drawing.
 
+pub mod draw;
 pub mod layout;
 pub mod model;
 
