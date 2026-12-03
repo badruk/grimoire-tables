@@ -2,3 +2,4 @@
 docs/superpowers/
 .superpowers/
 *.local.*
+/headless-root/

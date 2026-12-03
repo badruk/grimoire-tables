@@ -154,4 +154,10 @@ mod tests {
         m.screen = Screen::TopicPicker;
         assert!(status_line(&m).starts_with("topics "));
     }
+
+    /// The headless scenario (tests/headless/tables.qs) expects this many results for "planck".
+    #[test]
+    fn planck_count() {
+        assert_eq!(search::search("planck", None).len(), 6);
+    }
 }

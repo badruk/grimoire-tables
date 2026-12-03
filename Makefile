@@ -26,3 +26,9 @@ codata-check:
 	mkdir -p $(CARGO_TARGET_DIR)
 	test -f $(CARGO_TARGET_DIR)/allascii.txt || curl -sSL -o $(CARGO_TARGET_DIR)/allascii.txt $(NIST_URL)
 	python3 tools/codata.py check $(CARGO_TARGET_DIR)/allascii.txt data/constants.toml
+
+# Run the built package in Grimoire's headless runner (GRIMOIRE_SRC, default ../grimoire-scribe,
+# needs `make headless` built there); screenshots land in $(CARGO_TARGET_DIR)/shots.
+.PHONY: headless
+headless: package
+	sh tools/headless.sh
