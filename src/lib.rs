@@ -2,6 +2,8 @@
 
 pub mod data;
 pub mod number;
+pub mod search;
+pub mod symbol;
 
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
