@@ -1,6 +1,6 @@
 # Tables
 
-A widget for [Grimoire](https://github.com/grimoire-notes) (Kindle Scribe notebooks) that shows the CODATA physical constants: browse them by topic, search by name or symbol, and open a constant to see its value, uncertainty and unit. Written in Rust, compiled to WebAssembly.
+A widget for [Grimoire](https://github.com/grimoire-notes) (Kindle Scribe notebooks) that shows the CODATA physical constants: browse them by topic, search by name or symbol, and open a constant to see its value, uncertainty and unit. Written in Rust, compiled to WebAssembly. Requires Grimoire 2.3.0 or later.
 
 ## Install
 
@@ -39,9 +39,9 @@ MIT, see `LICENSE`.
 
 ---
 
-# Tabelle (Italiano)
+# Tables (italiano)
 
-Un widget per [Grimoire](https://github.com/grimoire-notes) (quaderni di Kindle Scribe) che mostra le costanti fisiche CODATA: si sfogliano per argomento, si cercano per nome o simbolo e si apre una costante per vedere valore, incertezza e unità. Scritto in Rust, compilato in WebAssembly.
+Un widget per [Grimoire](https://github.com/grimoire-notes) (quaderni di Kindle Scribe) che mostra le costanti fisiche CODATA: si sfogliano per argomento, si cercano per nome o simbolo e si apre una costante per vedere valore, incertezza e unità. Scritto in Rust, compilato in WebAssembly. Richiede Grimoire 2.3.0 o successivo.
 
 ## Installazione
 

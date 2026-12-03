@@ -35,6 +35,13 @@ tap panel widget.0.hit.127
 wait 150
 expect editor.widget.0.status is list 6 planck
 shot 02-search
+drag touch 1000 900 1000 600 5
+wait 300
+expect editor.widget.0.status is list 6 planck
+shot 02b-dragged
+drag touch 1000 600 1000 900 5
+wait 300
+expect editor.widget.0.status is list 6 planck
 tap panel widget.0.hit.138
 wait 300
 tap panel widget.0.hit.1000
