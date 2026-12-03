@@ -6,6 +6,7 @@ pub mod settings;
 pub mod search;
 pub mod state_io;
 pub mod symbol;
+pub mod ui;
 
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
