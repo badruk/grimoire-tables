@@ -1,0 +1,699 @@
+[[constant]]
+id = "speed_of_light"
+topic = "universal"
+nist = "speed of light in vacuum"
+symbol = "c"
+name = "speed of light in vacuum"
+name_it = "velocità della luce nel vuoto"
+value = "299792458"
+uncertainty = ""
+exact = true
+truncated = false
+unit = "m·s⁻¹"
+aliases = ["c", "light"]
+
+[[constant]]
+id = "newton_g"
+topic = "universal"
+nist = "Newtonian constant of gravitation"
+symbol = "G"
+name = "gravitational constant"
+name_it = "costante di gravitazione universale"
+value = "6.67430e-11"
+uncertainty = "0.00015e-11"
+exact = false
+truncated = false
+unit = "m³·kg⁻¹·s⁻²"
+aliases = ["g", "newton", "gravitation"]
+
+[[constant]]
+id = "planck"
+topic = "universal"
+nist = "Planck constant"
+symbol = "h"
+name = "Planck constant"
+name_it = "costante di Planck"
+value = "6.62607015e-34"
+uncertainty = ""
+exact = true
+truncated = false
+unit = "J·s"
+aliases = ["h", "planck"]
+
+[[constant]]
+id = "hbar"
+topic = "universal"
+nist = "reduced Planck constant"
+symbol = "ħ"
+name = "reduced Planck constant"
+name_it = "costante di Planck ridotta"
+value = "1.054571817e-34"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "J·s"
+aliases = ["hbar", "h-bar"]
+
+[[constant]]
+id = "standard_gravity"
+topic = "universal"
+nist = "standard acceleration of gravity"
+symbol = "g_{n}"
+name = "standard acceleration of gravity"
+name_it = "accelerazione di gravità standard"
+value = "9.80665"
+uncertainty = ""
+exact = true
+truncated = false
+unit = "m·s⁻²"
+aliases = ["gn", "gravity"]
+
+[[constant]]
+id = "standard_atmosphere"
+topic = "universal"
+nist = "standard atmosphere"
+symbol = "atm"
+name = "standard atmosphere"
+name_it = "atmosfera standard"
+value = "101325"
+uncertainty = ""
+exact = true
+truncated = false
+unit = "Pa"
+aliases = ["atm", "atmosphere"]
+
+[[constant]]
+id = "planck_length"
+topic = "universal"
+nist = "Planck length"
+symbol = "l_{P}"
+name = "Planck length"
+name_it = "lunghezza di Planck"
+value = "1.616255e-35"
+uncertainty = "0.000018e-35"
+exact = false
+truncated = false
+unit = "m"
+aliases = ["lp"]
+
+[[constant]]
+id = "planck_mass"
+topic = "universal"
+nist = "Planck mass"
+symbol = "m_{P}"
+name = "Planck mass"
+name_it = "massa di Planck"
+value = "2.176434e-8"
+uncertainty = "0.000024e-8"
+exact = false
+truncated = false
+unit = "kg"
+aliases = ["mpl"]
+
+[[constant]]
+id = "planck_time"
+topic = "universal"
+nist = "Planck time"
+symbol = "t_{P}"
+name = "Planck time"
+name_it = "tempo di Planck"
+value = "5.391247e-44"
+uncertainty = "0.000060e-44"
+exact = false
+truncated = false
+unit = "s"
+aliases = ["tp"]
+
+[[constant]]
+id = "elementary_charge"
+topic = "electromagnetic"
+nist = "elementary charge"
+symbol = "e"
+name = "elementary charge"
+name_it = "carica elementare"
+value = "1.602176634e-19"
+uncertainty = ""
+exact = true
+truncated = false
+unit = "C"
+aliases = ["e", "charge"]
+
+[[constant]]
+id = "vacuum_permittivity"
+topic = "electromagnetic"
+nist = "vacuum electric permittivity"
+symbol = "ε_{0}"
+name = "vacuum electric permittivity"
+name_it = "permittività elettrica del vuoto"
+value = "8.8541878188e-12"
+uncertainty = "0.0000000014e-12"
+exact = false
+truncated = false
+unit = "F·m⁻¹"
+aliases = ["eps0", "epsilon0", "permittivity"]
+
+[[constant]]
+id = "vacuum_permeability"
+topic = "electromagnetic"
+nist = "vacuum mag. permeability"
+symbol = "μ_{0}"
+name = "vacuum magnetic permeability"
+name_it = "permeabilità magnetica del vuoto"
+value = "1.25663706127e-6"
+uncertainty = "0.00000000020e-6"
+exact = false
+truncated = false
+unit = "N·A⁻²"
+aliases = ["mu0", "permeability"]
+
+[[constant]]
+id = "vacuum_impedance"
+topic = "electromagnetic"
+nist = "characteristic impedance of vacuum"
+symbol = "Z_{0}"
+name = "characteristic impedance of vacuum"
+name_it = "impedenza caratteristica del vuoto"
+value = "376.730313412"
+uncertainty = "0.000000059"
+exact = false
+truncated = false
+unit = "Ω"
+aliases = ["z0", "impedance"]
+
+[[constant]]
+id = "flux_quantum"
+topic = "electromagnetic"
+nist = "mag. flux quantum"
+symbol = "Φ_{0}"
+name = "magnetic flux quantum"
+name_it = "quanto di flusso magnetico"
+value = "2.067833848e-15"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "Wb"
+aliases = ["phi0", "flux"]
+
+[[constant]]
+id = "conductance_quantum"
+topic = "electromagnetic"
+nist = "conductance quantum"
+symbol = "G_{0}"
+name = "conductance quantum"
+name_it = "quanto di conduttanza"
+value = "7.748091729e-5"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "S"
+aliases = ["g0", "conductance"]
+
+[[constant]]
+id = "josephson"
+topic = "electromagnetic"
+nist = "Josephson constant"
+symbol = "K_{J}"
+name = "Josephson constant"
+name_it = "costante di Josephson"
+value = "483597.8484e9"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "Hz·V⁻¹"
+aliases = ["kj", "josephson"]
+
+[[constant]]
+id = "von_klitzing"
+topic = "electromagnetic"
+nist = "von Klitzing constant"
+symbol = "R_{K}"
+name = "von Klitzing constant"
+name_it = "costante di von Klitzing"
+value = "25812.80745"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "Ω"
+aliases = ["rk", "klitzing"]
+
+[[constant]]
+id = "bohr_magneton"
+topic = "electromagnetic"
+nist = "Bohr magneton"
+symbol = "μ_{B}"
+name = "Bohr magneton"
+name_it = "magnetone di Bohr"
+value = "9.2740100657e-24"
+uncertainty = "0.0000000029e-24"
+exact = false
+truncated = false
+unit = "J·T⁻¹"
+aliases = ["mub", "magneton"]
+
+[[constant]]
+id = "nuclear_magneton"
+topic = "electromagnetic"
+nist = "nuclear magneton"
+symbol = "μ_{N}"
+name = "nuclear magneton"
+name_it = "magnetone nucleare"
+value = "5.0507837393e-27"
+uncertainty = "0.0000000016e-27"
+exact = false
+truncated = false
+unit = "J·T⁻¹"
+aliases = ["mun", "magneton"]
+
+[[constant]]
+id = "fine_structure"
+topic = "atomic"
+nist = "fine-structure constant"
+symbol = "α"
+name = "fine-structure constant"
+name_it = "costante di struttura fine"
+value = "7.2973525643e-3"
+uncertainty = "0.0000000011e-3"
+exact = false
+truncated = false
+unit = ""
+aliases = ["alpha", "fine"]
+
+[[constant]]
+id = "rydberg"
+topic = "atomic"
+nist = "Rydberg constant"
+symbol = "R_{∞}"
+name = "Rydberg constant"
+name_it = "costante di Rydberg"
+value = "10973731.568157"
+uncertainty = "0.000012"
+exact = false
+truncated = false
+unit = "m⁻¹"
+aliases = ["rinf", "rydberg"]
+
+[[constant]]
+id = "bohr_radius"
+topic = "atomic"
+nist = "Bohr radius"
+symbol = "a_{0}"
+name = "Bohr radius"
+name_it = "raggio di Bohr"
+value = "5.29177210544e-11"
+uncertainty = "0.00000000082e-11"
+exact = false
+truncated = false
+unit = "m"
+aliases = ["a0", "bohr"]
+
+[[constant]]
+id = "classical_electron_radius"
+topic = "atomic"
+nist = "classical electron radius"
+symbol = "r_{e}"
+name = "classical electron radius"
+name_it = "raggio classico dell'elettrone"
+value = "2.8179403205e-15"
+uncertainty = "0.0000000013e-15"
+exact = false
+truncated = false
+unit = "m"
+aliases = ["re"]
+
+[[constant]]
+id = "compton_wavelength"
+topic = "atomic"
+nist = "Compton wavelength"
+symbol = "λ_{C}"
+name = "Compton wavelength"
+name_it = "lunghezza d'onda di Compton"
+value = "2.42631023538e-12"
+uncertainty = "0.00000000076e-12"
+exact = false
+truncated = false
+unit = "m"
+aliases = ["lambdac", "compton"]
+
+[[constant]]
+id = "hartree_energy"
+topic = "atomic"
+nist = "Hartree energy"
+symbol = "E_{h}"
+name = "Hartree energy"
+name_it = "energia di Hartree"
+value = "4.3597447222060e-18"
+uncertainty = "0.0000000000048e-18"
+exact = false
+truncated = false
+unit = "J"
+aliases = ["eh", "hartree"]
+
+[[constant]]
+id = "electron_volt"
+topic = "atomic"
+nist = "electron volt"
+symbol = "eV"
+name = "electron volt"
+name_it = "elettronvolt"
+value = "1.602176634e-19"
+uncertainty = ""
+exact = true
+truncated = false
+unit = "J"
+aliases = ["ev"]
+
+[[constant]]
+id = "atomic_mass_constant"
+topic = "atomic"
+nist = "atomic mass constant"
+symbol = "m_{u}"
+name = "atomic mass constant"
+name_it = "costante di massa atomica"
+value = "1.66053906892e-27"
+uncertainty = "0.00000000052e-27"
+exact = false
+truncated = false
+unit = "kg"
+aliases = ["u", "amu", "mu"]
+
+[[constant]]
+id = "electron_charge_to_mass"
+topic = "atomic"
+nist = "electron charge to mass quotient"
+symbol = "−e/m_{e}"
+name = "electron charge to mass quotient"
+name_it = "rapporto carica massa dell'elettrone"
+value = "-1.75882000838e11"
+uncertainty = "0.00000000055e11"
+exact = false
+truncated = false
+unit = "C·kg⁻¹"
+aliases = ["e/m", "qm"]
+
+[[constant]]
+id = "avogadro"
+topic = "physchem"
+nist = "Avogadro constant"
+symbol = "N_{A}"
+name = "Avogadro constant"
+name_it = "costante di Avogadro"
+value = "6.02214076e23"
+uncertainty = ""
+exact = true
+truncated = false
+unit = "mol⁻¹"
+aliases = ["na", "avogadro", "mole"]
+
+[[constant]]
+id = "boltzmann"
+topic = "physchem"
+nist = "Boltzmann constant"
+symbol = "k"
+name = "Boltzmann constant"
+name_it = "costante di Boltzmann"
+value = "1.380649e-23"
+uncertainty = ""
+exact = true
+truncated = false
+unit = "J·K⁻¹"
+aliases = ["kb", "k", "boltzmann"]
+
+[[constant]]
+id = "gas_constant"
+topic = "physchem"
+nist = "molar gas constant"
+symbol = "R"
+name = "molar gas constant"
+name_it = "costante universale dei gas"
+value = "8.314462618"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "J·mol⁻¹·K⁻¹"
+aliases = ["r", "gas"]
+
+[[constant]]
+id = "faraday"
+topic = "physchem"
+nist = "Faraday constant"
+symbol = "F"
+name = "Faraday constant"
+name_it = "costante di Faraday"
+value = "96485.33212"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "C·mol⁻¹"
+aliases = ["f", "faraday"]
+
+[[constant]]
+id = "stefan_boltzmann"
+topic = "physchem"
+nist = "Stefan-Boltzmann constant"
+symbol = "σ"
+name = "Stefan-Boltzmann constant"
+name_it = "costante di Stefan-Boltzmann"
+value = "5.670374419e-8"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "W·m⁻²·K⁻⁴"
+aliases = ["sigma", "stefan"]
+
+[[constant]]
+id = "wien"
+topic = "physchem"
+nist = "Wien wavelength displacement law constant"
+symbol = "b"
+name = "Wien wavelength displacement constant"
+name_it = "costante di spostamento di Wien"
+value = "2.897771955e-3"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "m·K"
+aliases = ["wien", "b"]
+
+[[constant]]
+id = "first_radiation"
+topic = "physchem"
+nist = "first radiation constant"
+symbol = "c_{1}"
+name = "first radiation constant"
+name_it = "prima costante di radiazione"
+value = "3.741771852e-16"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "W·m²"
+aliases = ["c1"]
+
+[[constant]]
+id = "second_radiation"
+topic = "physchem"
+nist = "second radiation constant"
+symbol = "c_{2}"
+name = "second radiation constant"
+name_it = "seconda costante di radiazione"
+value = "1.438776877e-2"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "m·K"
+aliases = ["c2"]
+
+[[constant]]
+id = "molar_volume"
+topic = "physchem"
+nist = "molar volume of ideal gas (273.15 K, 101.325 kPa)"
+symbol = "V_{m}"
+name = "molar volume of ideal gas (273.15 K, 101.325 kPa)"
+name_it = "volume molare del gas ideale (273,15 K, 101,325 kPa)"
+value = "22.41396954e-3"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "m³·mol⁻¹"
+aliases = ["vm"]
+
+[[constant]]
+id = "loschmidt"
+topic = "physchem"
+nist = "Loschmidt constant (273.15 K, 101.325 kPa)"
+symbol = "n_{0}"
+name = "Loschmidt constant (273.15 K, 101.325 kPa)"
+name_it = "costante di Loschmidt (273,15 K, 101,325 kPa)"
+value = "2.686780111e25"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "m⁻³"
+aliases = ["n0", "loschmidt"]
+
+[[constant]]
+id = "molar_planck"
+topic = "physchem"
+nist = "molar Planck constant"
+symbol = "N_{A}h"
+name = "molar Planck constant"
+name_it = "costante di Planck molare"
+value = "3.990312712e-10"
+uncertainty = ""
+exact = true
+truncated = true
+unit = "J·s·mol⁻¹"
+aliases = ["nah"]
+
+[[constant]]
+id = "electron_mass"
+topic = "particles"
+nist = "electron mass"
+symbol = "m_{e}"
+name = "electron mass"
+name_it = "massa dell'elettrone"
+value = "9.1093837139e-31"
+uncertainty = "0.0000000028e-31"
+exact = false
+truncated = false
+unit = "kg"
+aliases = ["me", "electron"]
+
+[[constant]]
+id = "proton_mass"
+topic = "particles"
+nist = "proton mass"
+symbol = "m_{p}"
+name = "proton mass"
+name_it = "massa del protone"
+value = "1.67262192595e-27"
+uncertainty = "0.00000000052e-27"
+exact = false
+truncated = false
+unit = "kg"
+aliases = ["mp", "proton"]
+
+[[constant]]
+id = "neutron_mass"
+topic = "particles"
+nist = "neutron mass"
+symbol = "m_{n}"
+name = "neutron mass"
+name_it = "massa del neutrone"
+value = "1.67492750056e-27"
+uncertainty = "0.00000000085e-27"
+exact = false
+truncated = false
+unit = "kg"
+aliases = ["mn", "neutron"]
+
+[[constant]]
+id = "muon_mass"
+topic = "particles"
+nist = "muon mass"
+symbol = "m_{μ}"
+name = "muon mass"
+name_it = "massa del muone"
+value = "1.883531627e-28"
+uncertainty = "0.000000042e-28"
+exact = false
+truncated = false
+unit = "kg"
+aliases = ["mmu", "muon"]
+
+[[constant]]
+id = "deuteron_mass"
+topic = "particles"
+nist = "deuteron mass"
+symbol = "m_{d}"
+name = "deuteron mass"
+name_it = "massa del deuterone"
+value = "3.3435837768e-27"
+uncertainty = "0.0000000010e-27"
+exact = false
+truncated = false
+unit = "kg"
+aliases = ["md", "deuteron"]
+
+[[constant]]
+id = "alpha_mass"
+topic = "particles"
+nist = "alpha particle mass"
+symbol = "m_{α}"
+name = "alpha particle mass"
+name_it = "massa della particella alfa"
+value = "6.6446573450e-27"
+uncertainty = "0.0000000021e-27"
+exact = false
+truncated = false
+unit = "kg"
+aliases = ["malpha", "alpha"]
+
+[[constant]]
+id = "electron_mass_mev"
+topic = "particles"
+nist = "electron mass energy equivalent in MeV"
+symbol = "m_{e}c²"
+name = "electron mass energy equivalent"
+name_it = "equivalente energetico della massa dell'elettrone"
+value = "0.51099895069"
+uncertainty = "0.00000000016"
+exact = false
+truncated = false
+unit = "MeV"
+aliases = ["mec2"]
+
+[[constant]]
+id = "proton_mass_mev"
+topic = "particles"
+nist = "proton mass energy equivalent in MeV"
+symbol = "m_{p}c²"
+name = "proton mass energy equivalent"
+name_it = "equivalente energetico della massa del protone"
+value = "938.27208943"
+uncertainty = "0.00000029"
+exact = false
+truncated = false
+unit = "MeV"
+aliases = ["mpc2"]
+
+[[constant]]
+id = "neutron_mass_mev"
+topic = "particles"
+nist = "neutron mass energy equivalent in MeV"
+symbol = "m_{n}c²"
+name = "neutron mass energy equivalent"
+name_it = "equivalente energetico della massa del neutrone"
+value = "939.56542194"
+uncertainty = "0.00000048"
+exact = false
+truncated = false
+unit = "MeV"
+aliases = ["mnc2"]
+
+[[constant]]
+id = "proton_electron_ratio"
+topic = "particles"
+nist = "proton-electron mass ratio"
+symbol = "m_{p}/m_{e}"
+name = "proton-electron mass ratio"
+name_it = "rapporto di massa protone-elettrone"
+value = "1836.152673426"
+uncertainty = "0.000000032"
+exact = false
+truncated = false
+unit = ""
+aliases = ["mp/me"]
+
+[[constant]]
+id = "electron_g_factor"
+topic = "particles"
+nist = "electron g factor"
+symbol = "g_{e}"
+name = "electron g factor"
+name_it = "fattore g dell'elettrone"
+value = "-2.00231930436092"
+uncertainty = "0.00000000000036"
+exact = false
+truncated = false
+unit = ""
+aliases = ["ge"]

@@ -1,0 +1,24 @@
+[[topic]]
+id = "universal"
+name = "Universal"
+name_it = "Universali"
+
+[[topic]]
+id = "electromagnetic"
+name = "Electromagnetic"
+name_it = "Elettromagnetiche"
+
+[[topic]]
+id = "atomic"
+name = "Atomic and nuclear"
+name_it = "Atomiche e nucleari"
+
+[[topic]]
+id = "physchem"
+name = "Physico-chemical"
+name_it = "Fisico-chimiche"
+
+[[topic]]
+id = "particles"
+name = "Particles"
+name_it = "Particelle"

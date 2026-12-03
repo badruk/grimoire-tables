@@ -1,5 +1,7 @@
 //! Tables: CODATA physical constants widget for Grimoire.
 
+pub mod data;
+
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn widget_draw(_width: i32, _height: i32, _scale_milli: i32) {}
