@@ -10,8 +10,8 @@ min_grimoire_version: 2.3.0
 platforms: [all]
 artifact:
   path: tables.bin
-  sha256: f9bd9f0af2e46dc1e0f130fb19655eec27fc95ff8643abb9da69571c63587d74
-  size: 79216
+  sha256: b1f54abad42b306929f4029ddb9fb5f36af7ae1fd9b3650d9bba9abdc5667b16
+  size: 79246
 capabilities: [editor:overlay, storage:widget-local]
 settings:
   - key: language
