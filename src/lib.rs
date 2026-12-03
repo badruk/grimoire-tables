@@ -33,6 +33,7 @@ mod app {
     use crate::ui::model::Model;
 
     const TAP: i32 = 1;
+    const PRESS: i32 = 2;
     const DRAG_START: i32 = 3;
     const DRAG_MOVE: i32 = 4;
     const DRAG_END: i32 = 5;
@@ -115,7 +116,8 @@ mod app {
     pub extern "C" fn kit_event(kind: i32, id: i32, _a: i32, b: i32, _c: i32) -> i32 {
         let a = app();
         let changed = match kind {
-            TAP => a.tap(id),
+            // a pen held past the long-press time on e-ink is still a tap
+            TAP | PRESS => a.tap(id),
             DRAG_START => {
                 a.drag_y = Some(b);
                 false
