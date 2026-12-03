@@ -2,7 +2,9 @@
 
 pub mod data;
 pub mod number;
+pub mod settings;
 pub mod search;
+pub mod state_io;
 pub mod symbol;
 
 #[cfg(target_arch = "wasm32")]
