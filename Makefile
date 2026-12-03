@@ -1,5 +1,5 @@
 # Build dir is overridable: CARGO_TARGET_DIR=... make build
-CARGO_TARGET_DIR ?= /mnt/Data/build-cache/grimoire-tables
+CARGO_TARGET_DIR ?= target
 export CARGO_TARGET_DIR
 
 CARGO := $(shell command -v cargo 2>/dev/null || echo $(HOME)/.cargo/bin/cargo)
