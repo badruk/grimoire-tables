@@ -84,7 +84,7 @@ fn push_digits(out: &mut String, ds: impl Iterator<Item = u8>, group: bool) {
     }
 }
 
-/// Plain form for `-3 <= exp <= 4`, otherwise mantissa plus power of ten.
+/// Plain form for `-3 <= exp < 0`, or `0 <= exp <= 4` when the digits reach the units place; otherwise mantissa plus power of ten.
 pub fn format(d: &Decimal, notation: Notation, lang: Lang, group: bool) -> String {
     let sep = match lang {
         Lang::It => ',',
@@ -94,7 +94,8 @@ pub fn format(d: &Decimal, notation: Notation, lang: Lang, group: bool) -> Strin
     if d.neg {
         out.push('-');
     }
-    let plain = (-3..=4).contains(&d.exp);
+    // plain only when it needs no placeholder zeros (no invented precision)
+    let plain = (-3..0).contains(&d.exp) || ((0..=4).contains(&d.exp) && d.digits.len() > d.exp as usize);
     if plain && d.exp >= 0 {
         let int_len = d.exp as usize + 1;
         for i in 0..int_len {
@@ -222,8 +223,23 @@ mod tests {
         assert_eq!(f("0.0899", Lang::It), "0,0899");
         assert_eq!(f("19300", Lang::En), "19300");
         assert_eq!(f("6.022e23", Lang::En), "6.022 × 10²³");
-        assert_eq!(f("2.7e3", Lang::En), "2700");
+        assert_eq!(f("2.700e3", Lang::En), "2700");
+        assert_eq!(f("2.7e3", Lang::En), "2.7 × 10³");
         assert_eq!(f("0", Lang::En), "0");
+    }
+
+    #[test]
+    fn format_plain_boundaries() {
+        let f = |s: &str| format(&p(s), Notation::Power, Lang::En, false);
+        assert_eq!(f("12345"), "12345"); // exp 4, all digits
+        assert_eq!(f("123456"), "1.23456 × 10⁵"); // exp 5
+        assert_eq!(f("0.001"), "0.001"); // exp -3
+        assert_eq!(f("0.0001"), "1 × 10⁻⁴"); // exp -4
+        assert_eq!(f("1e4"), "1 × 10⁴"); // would need padding zeros
+        let (d, _) = round_sig(&p("25812.80745"), Some(3));
+        assert_eq!(format(&d, Notation::Power, Lang::En, false), "2.58 × 10⁴");
+        let (d, _) = round_sig(&p("96485.33212"), Some(4));
+        assert_eq!(format(&d, Notation::Power, Lang::En, false), "9.649 × 10⁴");
     }
 
     #[test]
