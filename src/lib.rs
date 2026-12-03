@@ -1,6 +1,7 @@
 //! Tables: CODATA physical constants widget for Grimoire.
 
 pub mod data;
+pub mod number;
 
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
