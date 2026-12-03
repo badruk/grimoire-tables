@@ -101,8 +101,12 @@ fn draw_list(k: &mut impl Kit, m: &Model, met: &Metrics, l: &Layout) {
     let f = l.field;
     k.field(-1, f.x, f.y, f.w, f.h, "search", &m.query, ui(UiKey::SearchHint, lang), 0);
     let sq = f.h.min(f.w);
-    k.hit(HIT_FIELD, f.x, f.y, f.w - sq, f.h);
-    k.hit(HIT_CLEAR, f.x + f.w - sq, f.y, sq, f.h);
+    if m.query.is_empty() {
+        k.hit(HIT_FIELD, f.x, f.y, f.w, f.h);
+    } else {
+        k.hit(HIT_FIELD, f.x, f.y, f.w - sq, f.h);
+        k.hit(HIT_CLEAR, f.x + f.w - sq, f.y, sq, f.h);
+    }
 
     let list = l.list;
     if m.results.is_empty() {
@@ -174,7 +178,7 @@ fn draw_detail(k: &mut impl Kit, m: &Model, met: &Metrics, e: &Entry, w: i32, h:
     let mut y = met.margin;
     let bw = k.button(HIT_BACK, x, y, 0, bh, ui(UiKey::Back, lang), "", STYLE_PLAIN).max(0);
     let sx = x + bw + gap;
-    draw_symbol(k, e.symbol, sx, y, bh, x + inner - sx, (ROLE_TITLE, ROLE_BODY), lt / 3);
+    draw_symbol(k, e.symbol, sx, y, bh, x + inner - sx, (ROLE_LABEL, ROLE_SMALL), met.line_body / 3);
     y += bh + gap;
 
     let name = e.names[lang as usize];
@@ -255,6 +259,9 @@ mod tests {
         texts: Vec<String>,
         /// Every `text` call: (string, top, bottom).
         boxes: Vec<(String, i32, i32)>,
+        hit_ids: Vec<i32>,
+        /// (string, role) of every `text` call.
+        roles: Vec<(String, i32)>,
     }
 
     impl Rec {
@@ -294,6 +301,7 @@ mod tests {
         }
         fn text(&mut self, _x: i32, y: i32, w: i32, h: i32, s: &str, role: i32, flags: i32) -> i32 {
             self.draw_cmd(-1);
+            self.roles.push((s.to_string(), role));
             self.read(s);
             self.texts.push(s.to_string());
             let need = 24 * s.chars().count() as i32;
@@ -339,9 +347,10 @@ mod tests {
         fn clip_clear(&mut self) {
             self.draw_cmd(-1);
         }
-        fn hit(&mut self, _id: i32, _x: i32, _y: i32, _w: i32, _h: i32) {
+        fn hit(&mut self, id: i32, _x: i32, _y: i32, _w: i32, _h: i32) {
             // counted as a command too, to stay on the safe side
             self.draw_cmd(0);
+            self.hit_ids.push(id);
         }
     }
 
@@ -430,6 +439,29 @@ mod tests {
         let r = rec(&m, 1000, 1300);
         assert!(r.texts.iter().any(|t| t.contains("exact")), "{:?}", r.texts);
         assert!(r.texts.iter().any(|t| t.contains("6.626 070 15 × 10⁻³⁴")), "{:?}", r.texts);
+    }
+
+    #[test]
+    fn clear_region_only_with_a_query() {
+        let r = rec(&model(settings(Lang::En, Some(4)), ""), 1000, 1300);
+        assert!(r.hit_ids.contains(&HIT_FIELD));
+        assert!(!r.hit_ids.contains(&HIT_CLEAR), "{:?}", r.hit_ids);
+        let r = rec(&model(settings(Lang::En, Some(4)), "planck"), 1000, 1300);
+        assert!(r.hit_ids.contains(&HIT_FIELD));
+        assert!(r.hit_ids.contains(&HIT_CLEAR));
+    }
+
+    #[test]
+    fn detail_symbol_never_title_role() {
+        let mut m = model(settings(Lang::En, Some(4)), "");
+        for e in 0..ENTRIES.len() {
+            m.screen = Screen::Detail(e);
+            let r = rec(&m, 1000, 1300);
+            assert!(r.roles.iter().all(|(_, role)| *role != ROLE_TITLE), "{}", ENTRIES[e].id);
+        }
+        m.screen = Screen::Detail(idx("planck"));
+        let r = rec(&m, 1000, 1300);
+        assert!(r.roles.iter().any(|(s, role)| s == "h" && *role == ROLE_LABEL), "{:?}", r.roles);
     }
 
     #[test]

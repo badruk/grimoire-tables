@@ -3,6 +3,7 @@
 
 pub const ROLE_BODY: i32 = 0;
 pub const ROLE_SMALL: i32 = 1;
+pub const ROLE_LABEL: i32 = 2;
 pub const ROLE_CAPTION: i32 = 3;
 pub const ROLE_TITLE: i32 = 4;
 pub const ROLE_MONO: i32 = 5;
