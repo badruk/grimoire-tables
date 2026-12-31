@@ -1,11 +1,27 @@
 # Tables
 
-A widget for [Grimoire](https://github.com/grimoire-notes) (Kindle Scribe notebooks) that shows the CODATA physical constants: browse them by topic, search by name or symbol, and open a constant to see its value, uncertainty and unit. Written in Rust, compiled to WebAssembly. Requires Grimoire 2.3.0 or later.
+**The CODATA physical constants beside your notes: by topic, by name or by symbol.**
+
+[![Grimoire 2.3.0+](https://img.shields.io/badge/Grimoire-2.3.0%2B-black)](https://github.com/grimoire-notes) ![Rust + WebAssembly](https://img.shields.io/badge/Rust-WebAssembly-black) ![MIT](https://img.shields.io/badge/licence-MIT-black)
+
+[English](#install) · [Italiano](#italiano)
+
+<p align="center">
+  <img src="docs/screenshots/list.png" width="32%" alt="The list of constants">
+  <img src="docs/screenshots/search.png" width="32%" alt="Searching for planck">
+  <img src="docs/screenshots/detail.png" width="32%" alt="The Planck constant: value, uncertainty, unit">
+</p>
+
+<p align="center"><em>Browse, search, then open a constant for its full value, uncertainty and unit.</em></p>
+
+A widget for [Grimoire](https://github.com/grimoire-notes), the handwriting notebook for Kindle Scribe. It floats over the page you are writing on and works offline.
 
 ## Install
 
-- In Grimoire's Package Store, use the repository button and enter `badruk/grimoire-tables`; or
-- in a notebook, open Widgets, then Manage widgets, then Install from repository, and enter `badruk/grimoire-tables`.
+- In Grimoire's **Package Store**, use the repository button and enter `badruk/grimoire-tables`; or
+- in a notebook, open **Widgets → Manage widgets → Install from repository** and enter `badruk/grimoire-tables`.
+
+Requires Grimoire 2.3.0 or later.
 
 ## Settings
 
@@ -37,16 +53,24 @@ make headless  # optional: runs the widget in Grimoire's headless runner (needs 
 
 MIT, see `LICENSE`.
 
+## More Grimoire widgets
+
+- [Daily Calculus](https://github.com/badruk/grimoire-daily-calculus): a derivative, an integral and a limit a day
+- [Daily Latin](https://github.com/badruk/grimoire-daily-latin): a Latin passage a day to translate
+- [Daily Physics](https://github.com/badruk/grimoire-daily-physics): a high-school physics problem a day
+
 ---
 
-# Tables (italiano)
+# Italiano
 
-Un widget per [Grimoire](https://github.com/grimoire-notes) (quaderni di Kindle Scribe) che mostra le costanti fisiche CODATA: si sfogliano per argomento, si cercano per nome o simbolo e si apre una costante per vedere valore, incertezza e unità. Scritto in Rust, compilato in WebAssembly. Richiede Grimoire 2.3.0 o successivo.
+**Le costanti fisiche CODATA accanto ai tuoi appunti: per argomento, nome o simbolo.** Un widget per [Grimoire](https://github.com/grimoire-notes), il quaderno per Kindle Scribe: sta sopra la pagina su cui scrivi e funziona senza rete.
 
 ## Installazione
 
-- Nel Package Store di Grimoire usa il pulsante del repository e inserisci `badruk/grimoire-tables`; oppure
-- in un quaderno apri Widget, poi Manage widgets, poi Install from repository, e inserisci `badruk/grimoire-tables`.
+- Nel **Package Store** di Grimoire usa il pulsante del repository e inserisci `badruk/grimoire-tables`; oppure
+- in un quaderno apri **Widget → Manage widgets → Install from repository** e inserisci `badruk/grimoire-tables`.
+
+Richiede Grimoire 2.3.0 o successivo.
 
 ## Impostazioni
 
@@ -77,3 +101,9 @@ make headless  # facoltativo: esegue il widget nel runner headless di Grimoire
 ## Licenza
 
 MIT, vedi `LICENSE`.
+
+## Altri widget per Grimoire
+
+- [Daily Calculus](https://github.com/badruk/grimoire-daily-calculus): una derivata, un integrale e un limite al giorno
+- [Daily Latin](https://github.com/badruk/grimoire-daily-latin): un brano latino al giorno da tradurre
+- [Daily Physics](https://github.com/badruk/grimoire-daily-physics): un problema di fisica liceale al giorno
